@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PING</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Appelle le style de tailwind avec apply-->
+    <style type="text/tailwindcss">
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(
+          90deg,
+          #16163f 0%,
+          #000 35%,
+          #000 65%,
+          #16163f 100%
+        );
+      }
+      .font-display {
+        font-family: "Poppins", sans-serif;
+      }
+
+      .frame {
+        border: 2px solid transparent;
+        border-radius: 1.25rem;
+        padding: 1.25rem;
+        background:
+          linear-gradient(#07020f, #07020f) padding-box,
+          linear-gradient(135deg, #2d8cf0, #8b1cf0) border-box;
+      }
+
+      .deco-title {
+        @apply flex items-center gap-3 mb-5 text-sm text-gray-400;
+      }
+      .deco-title::before,
+      .deco-title::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        border-radius: 2px;
+      }
+      .deco-title::before {
+        background: linear-gradient(90deg, #8b1cf0, #2d8cf0);
+      }
+      .deco-title::after {
+        background: linear-gradient(90deg, #2d8cf0, #8b1cf0);
+      }
+
+      .tab {
+        @apply relative flex flex-1 items-center justify-center gap-2 rounded-full py-3 text-sm text-white;
+        border: 2px solid transparent;
+        background:
+          linear-gradient(#0d0a26, #0d0a26) padding-box,
+          linear-gradient(90deg, #8b1cf0, #2d8cf0) border-box;
+      }
+      .tab:first-child {
+        padding-right: 1.5rem;
+      }
+      .tab + .tab {
+        margin-left: -1.5rem;
+        padding-left: 1.5rem;
+      }
+
+      .tab-active {
+        z-index: 10;
+        background:
+          linear-gradient(#1a1d52, #0f0b2e) padding-box,
+          linear-gradient(90deg, #2d8cf0, #8b1cf0) border-box;
+      }
+
+      .keypad {
+        @apply grid grid-cols-3 gap-2;
+        padding: 0.75rem;
+      }
+      .key {
+        @apply py-3 text-3xl text-white font-display;
+        border: 2px solid transparent;
+        border-radius: 1rem;
+        background:
+          linear-gradient(160deg, #221f55, #120e2c) padding-box,
+          linear-gradient(135deg, #2d8cf0, #8b1cf0) border-box;
+
+        transition:
+          transform 0.08s,
+          filter 0.08s;
+      }
+      .key:active,
+      .enter:active {
+        transform: scale(0.95);
+        filter: brightness(1.35);
+      }
+
+      .enter {
+        @apply col-span-1 flex items-center justify-center gap-2 text-white font-display;
+        border: 2px solid transparent;
+        border-radius: 1rem;
+        background:
+          linear-gradient(90deg, #7e22ee, #2f4fe3) padding-box,
+          linear-gradient(135deg, #2d8cf0, #8b1cf0) border-box;
+        touch-action: manipulation;
+        transition:
+          transform 0.08s,
+          filter 0.08s;
+      }
+
+      .answer-text {
+        @apply text-sm text-white;
+      }
+      .answer-extra {
+        @apply mt-4 text-sm text-purple-400/60;
+      }
+      .text-ping {
+        @apply text-purple-400/70 my-4;
+      }
+      .title-ping {
+        @apply font-bold text-lg my-4;
+      }
+      .rule-ping {
+        @apply my-20;
+      }
+      .tab-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        filter: brightness(0) invert(1);
+      }
+    </style>
+  </head>
+
+  <body class="bg-black min-h-screen">
+    <div class="mx-auto w-full max-w-[500px] min-h-screen px-4 py-4 text-white">
+      <header class="flex justify-center mb-8">
+        <img src="img/header_card1.png" alt="PING" class="h-20 mx-10" />
+        <img src="img/ping.png" alt="PING" class="h-14 mr-4 mt-4" />
+        <img src="img/logo_ping.png" alt="PING" class="h-14 mt-4" />
+        <img src="img/header_card2.png" alt="PING" class="h-20 mx-10" />
+      </header>
+
+      <nav class="flex mb-4">
+        <button data-tab="rules" class="tab">
+          <img src="img/book-open-svgrepo-com.svg" alt="" class="tab-icon" />
+          Rules
+        </button>
+        <button data-tab="answers" class="tab">
+          <img src="img/chat-line-svgrepo-com.svg" alt="" class="tab-icon" />
+          Answers
+        </button>
+      </nav>
+
+      <!-- appel dans app.js -->
+      <div id="page-rules" class="hidden"></div>
+      <div id="page-answers"></div>
+    </div>
+
+    <script src="answers.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
